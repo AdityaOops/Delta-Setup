@@ -1,0 +1,31 @@
+{
+  "model": "gemini-decision-2",
+  "price_per_million_input_tokens_usd": 0.10,
+  "max_questions_per_call": 1000,
+  "max_input_tokens": 262144,
+  "thresholds": { "pass": 0.9, "fail": 0.1 },
+  "questions": {
+    "scope_clear": {
+      "type": "boolean",
+      "instructions": "Does the text state exactly which items, lines or documents the check covers?"
+    },
+    "root_cause_named": {
+      "type": "boolean",
+      "instructions": "Does the narrative name a specific root cause rather than a symptom?"
+    },
+    "action_owner": {
+      "type": "boolean",
+      "instructions": "Is every corrective action assigned to a named owner with a date?"
+    },
+    "severity": {
+      "type": "choice",
+      "options": ["low", "medium", "high"],
+      "instructions": "Which severity best fits the issue described?"
+    },
+    "clarity": {
+      "type": "score",
+      "range": [1, 5],
+      "instructions": "Rate how clearly the text could be acted on by someone new to the project."
+    }
+  }
+}
